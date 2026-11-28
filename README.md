@@ -44,3 +44,10 @@ Took input from the user with `Scanner` and used `?` placeholders instead of joi
 
 ---
 
+## Day 5: Java Records + insert with user input (`Day5.java`)
+
+Showed the `products` table, then took product details from the user and inserted them in a loop until the user says "No". The six values are grouped into one `record Product(...)`.
+
+**Learned:** Java **records** (Java 16+) as immutable data carriers, accessors like `p.name()` instead of `getName()`, input validation with `while(true)` and `try-catch`, and splitting code into input, database, and output methods.
+
+---
