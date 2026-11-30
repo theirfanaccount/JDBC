@@ -51,3 +51,38 @@ Showed the `products` table, then took product details from the user and inserte
 **Learned:** Java **records** (Java 16+) as immutable data carriers, accessors like `p.name()` instead of `getName()`, input validation with `while(true)` and `try-catch`, and splitting code into input, database, and output methods.
 
 ---
+
+## Day 6: Batch processing (`Day6.java`)
+
+Collected several products from the user and inserted them together instead of one at a time. One `PreparedStatement` is reused for every product, the rows are queued, and then sent in one go.
+
+**Learned:** `addBatch()` queues a row, `executeBatch()` sends the whole queue and returns an `int[]` with one result per row, and reusing methods from `Day5.java` instead of copying code. Without a transaction, a batch is **not all or nothing**, which leads to Day 7.
+
+---
+
+## Day 7: Transactions, a bank transfer (`Day7.java`)
+
+Transferred money between two accounts in a `bank` database. The transfer happens only if **both** updates succeed and the user confirms.
+
+**Learned:**
+- `setAutoCommit(false)` starts a transaction, `commit()` saves it, `rollback()` undoes it
+- One reusable `updateBalance()` for both accounts (negative amount debits, positive credits)
+- Checking that each update changed exactly **1 row** before committing
+- Validating the amount and the sender's balance, and rolling back on any `SQLException`
+- Atomicity: **all or nothing**
+
+---
+
+## ⚙️ Run it
+
+**Needs:** JDK 16+ (for records), MySQL (InnoDB tables), MySQL Connector/J
+
+1. Create your database and table in MySQL.
+2. Change the credentials in the code:
+   ```java
+   private static final String USERNAME = "your_username";
+   private static final String PASSWORD = "your_password";
+   ```
+3. Run the file.
+
+---
