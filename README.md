@@ -73,6 +73,35 @@ Transferred money between two accounts in a `bank` database. The transfer happen
 
 ---
 
+## Day 8: Safer transactions (`Day8.java`)
+
+Same bank transfer, made safer and cleaner.
+
+**Learned:**
+- Checking the **sender's balance** before the transfer, and allowing only amounts greater than 0
+- Rejecting a transfer where the sender and receiver are the same
+- Calling `rollback()` when any `SQLException` happens
+- Closing every `Connection`, `PreparedStatement`, `ResultSet`, and `Scanner` with `try-with-resources`
+- Small input helpers: `readText()`, `readPositiveInt()`, and `askYesNo()`
+
+---
+
+## Day 9: Stored procedures (`Day9.java`)
+
+Called a MySQL stored procedure, `GetStudentById`, from Java and printed the student's details. The SQL lives in the database and Java only calls it.
+
+**Learned:** `CallableStatement` with `con.prepareCall("{call GetStudentById(?)}")`, setting the input with `setInt()`, reading the returned rows with `getResultSet()`, and showing "No Student of this id" when nothing matches.
+
+---
+
+## Day 10: INOUT parameters (`Day10.java`)
+
+Called a procedure that counts the accounts with a balance greater than an amount. The same parameter carries the amount **in** and the count **out**.
+
+**Learned:** the three parameter modes `IN`, `OUT`, and `INOUT`, `registerOutParameter()` (called before `execute()`), and reading the result with `getInt(1)`.
+
+---
+
 ## ⚙️ Run it
 
 **Needs:** JDK 16+ (for records), MySQL (InnoDB tables), MySQL Connector/J
